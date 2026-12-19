@@ -61,7 +61,7 @@ jobs:
           unzip -q /tmp/tpl.tpz -d /tmp/tpl
           mv /tmp/tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -86,8 +86,12 @@ jobs:
           EOT
           sed -i 's/^ *//' ~/.config/godot/editor_settings-4.6.tres
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > ~/release.keystore
-            ALIAS="$KEYSTORE_ALIAS"; PASS="$KEYSTORE_PASS"
+            echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/release.keystore
+            ALIAS="$(echo -n "$KEYSTORE_ALIAS" | tr -d '\r\n')"; PASS="$(echo -n "$KEYSTORE_PASS" | tr -d '\r\n')"
+            if ! keytool -list -keystore ~/release.keystore -storepass "$PASS" -alias "$ALIAS" >/dev/null 2>&1; then
+              echo "::error::Clé Android invalide : vérifier les secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_ALIAS et ANDROID_KEYSTORE_PASSWORD (voir README)."
+              echo "ANDROID_SIGNING_OK=false" >> "$GITHUB_ENV"
+            fi
           else
             echo "::warning::Pas de secret ANDROID_KEYSTORE_BASE64 : APK signé avec une clé temporaire (pas de mise à jour possible par-dessus une installation précédente)."
             keytool -genkeypair -v -keystore ~/release.keystore -alias dashgame -storepass android -keypass android \
@@ -115,7 +119,10 @@ jobs:
           cd build/windows && zip -q -r "../DashGameModel-${{ steps.v.outputs.full }}-windows.zip" .
 
       - name: Export Android
+        id: android
+        continue-on-error: true
         run: |
+          [ "${ANDROID_SIGNING_OK:-true}" = "true" ] || { echo "Export Android ignoré : clé invalide"; exit 1; }
           mkdir -p build/android
           ~/godot/godot --headless --export-release "Android" "build/DashGameModel-${{ steps.v.outputs.full }}-android.apk"
           test -s "build/DashGameModel-${{ steps.v.outputs.full }}-android.apk"
@@ -134,6 +141,9 @@ jobs:
           TAG="v${{ steps.v.outputs.full }}"
           FLAGS=""
           [ "${{ steps.v.outputs.pre }}" = "true" ] && FLAGS="--prerelease --target $GITHUB_SHA"
-          gh release create "$TAG" build/*.zip build/*.apk $FLAGS \
-            --title "Dash Game Model $TAG" \
-            --notes "Build automatique du commit ${GITHUB_SHA::7}. Windows : dézipper et lancer DashGameModel.exe. Android : installer l'APK."
+          NOTES="Build automatique du commit ${GITHUB_SHA::7}. Windows : dézipper et lancer DashGameModel.exe. Android : installer l'APK."
+          if [ "${{ steps.android.outcome }}" != "success" ]; then
+            NOTES="$NOTES ⚠️ APK Android absent : l'export Android a échoué (voir les logs du workflow)."
+          fi
+          gh release create "$TAG" build/*.zip $(ls build/*.apk 2>/dev/null) $FLAGS \
+            --title "Dash Game Model $TAG" --notes "$NOTES"
