@@ -16,10 +16,14 @@ core/                 Socle commun à tous les jeux
     settings.gd       Options sauvegardées (user://settings.cfg)
   pages/              Pages communes : menu principal, options, pause
   ui/                 Thème, classe de base Page, joystick virtuel, commandes tactiles
+  actors/             Joueur isométrique, objets interactifs (Interactable), coffre
 games/
   demo/               Jeu de démonstration (un dossier par jeu dérivé)
+    art/              Tuiles et sprites provisoires
+    demo_map.tscn     Carte isométrique (générée puis éditable dans Godot)
 design/               Maquettes, icônes, logos, charte graphique (étape 3)
 tests/                Test de fumée headless
+tools/                Générateur de carte, captures d'écran automatiques
 ```
 
 ## Contrôles
@@ -43,9 +47,20 @@ Le périphérique actif est détecté automatiquement (`InputManager.device_chan
 
 Copier `games/demo/` vers `games/<nom_du_jeu>/`, puis faire pointer `Pages.GAME` vers sa scène (via `Pages.register(Pages.GAME, ...)`).
 
+## Carte isométrique
+
+- Tuiles 64x32 (losange 2:1), TileSet `TILE_LAYOUT_DIAMOND_DOWN`.
+- Deux calques : `Ground` (sol) et `World/Walls` (murs, triés en profondeur avec le joueur et les objets via `y_sort_enabled`).
+- Collisions : murs et eau bloquent le joueur (calque physique 1).
+- La carte de démo est produite depuis un plan texte (`tools/build_demo_map.gd`) puis s'édite librement dans l'éditeur :
+  `godot --headless -s res://tools/build_demo_map.gd`
+- `Player.iso_vertical_factor` (0.5 par défaut) aligne les diagonales sur les bords des tuiles.
+
 ## Tests
 
 ```
 godot --headless --import
 godot --headless res://tests/smoke_test.tscn
+# Captures d'écran (nécessite un affichage, ou xvfb-run sous Linux)
+godot res://tools/screenshot.tscn -- /chemin/sortie
 ```

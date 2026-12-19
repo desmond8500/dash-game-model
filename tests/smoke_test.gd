@@ -36,3 +36,14 @@ func _run() -> void:
 	Input.action_press(&"move_right")
 	_check(InputManager.get_move_vector().x > 0.9, "action move_right")
 	Input.action_release(&"move_right")
+	# Jeu : joueur présent, interaction avec un coffre.
+	await SceneManager.goto(Pages.GAME)
+	var game := SceneManager.current_page
+	_check(game.player != null, "joueur instancié")
+	var chest: Interactable = game.get_node("DemoMap/World/Chest1")
+	game.player.global_position = chest.global_position + Vector2(0, 16)
+	for i in 5:
+		await get_tree().physics_frame
+	_check(game.player.nearest_interactable() == chest, "coffre détecté à proximité")
+	chest.interact(game.player)
+	_check(not chest.enabled, "coffre ouvert")

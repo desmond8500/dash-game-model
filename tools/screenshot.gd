@@ -1,0 +1,24 @@
+extends Node
+## Capture d'écran automatisée (vérif. visuelle / CI).
+## Lancer : godot res://tools/screenshot.tscn -- <dossier_sortie>
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	var out := args[0] if args.size() > 0 else "user://"
+	await SceneManager.goto(Pages.MAIN_MENU, {}, false)
+	await get_tree().create_timer(0.5).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("01_menu.png"))
+	await SceneManager.goto(Pages.GAME)
+	await get_tree().create_timer(1.0).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("02_game.png"))
+	Input.action_press(&"move_right")
+	Input.action_press(&"move_down")
+	await get_tree().create_timer(1.5).timeout
+	Input.action_release(&"move_right")
+	Input.action_release(&"move_down")
+	await get_tree().create_timer(0.6).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("03_moved.png"))
+	SceneManager.push_overlay(Pages.PAUSE)
+	await get_tree().create_timer(0.3).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("04_pause.png"))
+	get_tree().quit()
