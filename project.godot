@@ -9,6 +9,7 @@ config/name="Dash Game Model"
 config/description="Template de RPG isométrique Windows / mobile (tactile, clavier, manette)."
 config/version="0.1.0"
 run/main_scene="res://core/main.tscn"
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]

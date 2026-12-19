@@ -21,7 +21,7 @@ games/
   demo/               Jeu de démonstration (un dossier par jeu dérivé)
     art/              Tuiles et sprites provisoires
     demo_map.tscn     Carte isométrique (générée puis éditable dans Godot)
-design/               Maquettes, icônes, logos, charte graphique (étape 3)
+design/               Maquettes, icônes, logos, charte graphique, suivi des pages et assets (voir design/README.md)
 tests/                Test de fumée headless
 tools/                Générateur de carte, captures d'écran automatiques
 ```

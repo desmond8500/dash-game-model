@@ -1,0 +1,16 @@
+# Suivi des pages
+
+Chaque écran du jeu, identifié par son `id` dans `core/autoload/pages.gd`.
+Le test de fumée échoue si une page enregistrée manque dans ce tableau.
+
+| id | Page | Type | Maquette | État | Notes |
+|----|------|------|----------|------|-------|
+| `main_menu` | Menu principal | Page | - | 🔧 Intégrée | Version provisoire, maquette à faire |
+| `options` | Options | Overlay | - | 🔧 Intégrée | Musique, effets, plein écran (PC) |
+| `game` | Jeu (carte isométrique) | Page | - | 🔧 Intégrée | Carte de démo, HUD de debug |
+| `pause` | Pause | Overlay | - | 🔧 Intégrée | Reprendre, options, menu |
+| `splash` | Écran de démarrage (logo) | Page | - | 📝 À faire | |
+| `inventory` | Inventaire | Overlay | - | 📝 À faire | Spécifique RPG |
+| `dialogue` | Boîte de dialogue | Overlay | - | 📝 À faire | PNJ, panneaux |
+| `save_load` | Sauvegarder / charger | Page | - | 📝 À faire | |
+| `credits` | Crédits | Page | - | 📝 À faire | |

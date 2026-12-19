@@ -18,8 +18,10 @@ func _check(cond: bool, msg: String) -> void:
 
 
 func _run() -> void:
+	var tracking := FileAccess.get_file_as_string("res://design/PAGES.md")
 	for id in Pages.all():
 		_check(ResourceLoader.exists(Pages.get_path_for(id)), "scène manquante pour %s" % id)
+		_check(tracking.contains("`%s`" % id), "page %s absente de design/PAGES.md" % id)
 	await SceneManager.goto(Pages.MAIN_MENU, {}, false)
 	_check(SceneManager.current_id == Pages.MAIN_MENU, "menu principal")
 	await SceneManager.goto(Pages.GAME)
