@@ -141,7 +141,10 @@ jobs:
           TAG="v${{ steps.v.outputs.full }}"
           FLAGS=""
           [ "${{ steps.v.outputs.pre }}" = "true" ] && FLAGS="--prerelease --target $GITHUB_SHA"
-          NOTES="Build automatique du commit ${GITHUB_SHA::7}. Windows : dézipper et lancer DashGameModel.exe. Android : installer l'APK."
+          SUBJECT=$(git log -1 --pretty=%s)
+          NOTES="$SUBJECT
+
+Build automatique du commit ${GITHUB_SHA::7}. Windows : dézipper et lancer DashGameModel.exe (les versions suivantes s'installent depuis le jeu). Android : installer l'APK."
           if [ "${{ steps.android.outcome }}" != "success" ]; then
             NOTES="$NOTES ⚠️ APK Android absent : l'export Android a échoué (voir les logs du workflow)."
           fi

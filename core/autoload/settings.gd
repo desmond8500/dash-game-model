@@ -6,6 +6,9 @@ const PATH := "user://settings.cfg"
 var music_volume: float = 0.8
 var sfx_volume: float = 0.8
 var fullscreen: bool = false
+var auto_update: bool = true
+## Inclure les builds de test (vX.Y.Z-build.N) dans les mises à jour.
+var update_prereleases: bool = true
 
 
 func _ready() -> void:
@@ -20,6 +23,8 @@ func load_settings() -> void:
 	music_volume = cfg.get_value("audio", "music", music_volume)
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+	auto_update = cfg.get_value("update", "auto", auto_update)
+	update_prereleases = cfg.get_value("update", "prereleases", update_prereleases)
 
 
 func save_settings() -> void:
@@ -27,6 +32,8 @@ func save_settings() -> void:
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.set_value("video", "fullscreen", fullscreen)
+	cfg.set_value("update", "auto", auto_update)
+	cfg.set_value("update", "prereleases", update_prereleases)
 	cfg.save(PATH)
 
 

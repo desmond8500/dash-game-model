@@ -66,6 +66,29 @@ func _run() -> void:
 	SceneManager.pop_overlay()
 	await _test_dialogues()
 	await _test_maps_and_saves()
+	_test_updater()
+
+
+func _test_updater() -> void:
+	_check(Updater.is_newer("0.4.0-build.8", "0.4.0-build.7"), "build plus récent")
+	_check(not Updater.is_newer("0.4.0-build.7", "0.4.0-build.7"), "même version")
+	_check(Updater.is_newer("0.5.0-build.1", "0.4.0-build.20"), "version mineure plus récente")
+	_check(Updater.is_newer("0.4.0", "0.4.0-build.7"), "stable plus récente que ses builds")
+	_check(not Updater.is_newer("0.3.9", "0.4.0-build.1"), "ancienne version stable")
+	var releases := [
+		{"tag_name": "v0.4.0-build.9", "prerelease": true, "html_url": "u9", "body": "n9",
+			"assets": [{"name": "Dash-0.4.0-build.9-windows.zip", "browser_download_url": "w9", "size": 10}]},
+		{"tag_name": "v0.4.0-build.8", "prerelease": true, "html_url": "u8",
+			"assets": [{"name": "Dash-0.4.0-build.8-android.apk", "browser_download_url": "a8", "size": 5},
+				{"name": "Dash-0.4.0-build.8-windows.zip", "browser_download_url": "w8", "size": 9}]},
+		{"tag_name": "v0.3.0", "prerelease": false, "html_url": "u3", "assets": []},
+	]
+	var w := Updater.pick_update(releases, "0.4.0-build.7", true, "-windows.zip")
+	_check(w.get("version") == "0.4.0-build.9" and w.asset_url == "w9", "mise à jour Windows choisie")
+	var a := Updater.pick_update(releases, "0.4.0-build.7", true, "-android.apk")
+	_check(a.get("version") == "0.4.0-build.8" and a.asset_url == "a8", "mise à jour Android (build avec APK)")
+	_check(Updater.pick_update(releases, "0.4.0-build.7", false, "-windows.zip").is_empty(), "builds de test exclus")
+	_check(Updater.pick_update(releases, "0.4.0-build.9", true, "-windows.zip").is_empty(), "déjà à jour")
 
 
 func _test_maps_and_saves() -> void:

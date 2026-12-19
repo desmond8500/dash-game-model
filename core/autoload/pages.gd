@@ -11,6 +11,7 @@ const PAUSE := &"pause"
 const DIALOGUE := &"dialogue"
 const INVENTORY := &"inventory"
 const SAVE_LOAD := &"save_load"
+const UPDATE := &"update"
 
 var _registry: Dictionary = {
 	SPLASH: "res://core/pages/splash.tscn",
@@ -21,6 +22,7 @@ var _registry: Dictionary = {
 	DIALOGUE: "res://core/pages/dialogue.tscn",
 	INVENTORY: "res://core/pages/inventory.tscn",
 	SAVE_LOAD: "res://core/pages/save_load.tscn",
+	UPDATE: "res://core/pages/update.tscn",
 }
 
 

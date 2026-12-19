@@ -21,6 +21,16 @@ func _ready() -> void:
 	%Load.pressed.connect(func(): SceneManager.push_overlay(Pages.SAVE_LOAD, {"mode": "load"}, false))
 	%Options.pressed.connect(func(): SceneManager.push_overlay(Pages.OPTIONS, {}, false))
 	_quit.pressed.connect(func(): get_tree().quit())
+	%UpdateBtn.pressed.connect(func(): SceneManager.push_overlay(Pages.UPDATE, {}, false))
+	Updater.check_finished.connect(_on_update_checked)
+	_on_update_checked(Updater.available)
+	Updater.auto_check()
+
+
+func _on_update_checked(update: Dictionary) -> void:
+	%UpdateBtn.visible = not update.is_empty()
+	if not update.is_empty():
+		%UpdateBtn.text = "Mise à jour %s disponible" % update.version
 
 
 func on_cancel() -> void:

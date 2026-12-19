@@ -9,6 +9,7 @@ Le test de fumée échoue si une page enregistrée manque dans ce tableau.
 | `options` | Options | Overlay | - | 🔧 Intégrée | Musique, effets, plein écran (PC) |
 | `game` | Jeu (carte isométrique) | Page | - | 🔧 Intégrée | Carte de démo, HUD de debug |
 | `pause` | Pause | Overlay | - | 🔧 Intégrée | Reprendre, options, menu |
+| `update` | Mise à jour disponible | Overlay | - | 🔧 Intégrée | Notes, téléchargement, installation (Windows) / APK (Android) |
 | `splash` | Écran de démarrage (logo) | Page | - | 🔧 Intégrée | Logo provisoire, passable par n'importe quelle touche |
 | `inventory` | Sac (inventaire) | Overlay | - | 🔧 Intégrée | Grille d'objets + description ; I / Tab / Y / bouton Sac |
 | `dialogue` | Boîte de dialogue | Overlay | - | 🔧 Intégrée | Texte progressif, choix, conditions (JSON) |

@@ -97,6 +97,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Plein écran"
 
+[node name="AutoUpdate" type="CheckButton" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Mises à jour automatiques"
+
+[node name="Prereleases" type="CheckButton" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Inclure les builds de test"
+
+[node name="CheckUpdate" type="Button" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Rechercher les mises à jour"
+
+[node name="UpdateStatus" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
 [node name="Back" type="Button" parent="Center/Panel/Margin/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)

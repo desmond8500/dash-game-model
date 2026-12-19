@@ -18,6 +18,7 @@ core/                 Socle commun à tous les jeux
     game_state.gd     Drapeaux de la partie (quêtes, dialogues) et conditions
     dialogues.gd      Chargement et lancement des dialogues JSON
     saves.gd          Sauvegardes (3 emplacements JSON dans user://saves/)
+    updater.gd        Mises à jour automatiques depuis les Releases GitHub
   game/
     game_world.gd     Page de jeu générique : cartes, joueur, passages, sauvegarde
   audio/              Sons d'interface communs
@@ -145,3 +146,13 @@ Le workflow `.github/workflows/build.yml` tourne à chaque push sur `main` :
 Pour une version stable : mettre à jour `VERSION`, pousser, puis créer et pousser le tag `v<VERSION>`.
 
 **Signature Android** : les secrets sont configurés sur ce dépôt (clé stable). Sans secret, l'APK est signé avec une clé temporaire (une nouvelle installation doit désinstaller l'ancienne). Pour une clé stable, ajouter dans *Settings > Secrets and variables > Actions* : `ANDROID_KEYSTORE_BASE64` (keystore encodé en base64), `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`. Si l'un d'eux est faux, le build publie quand même la version Windows et affiche « Clé Android invalide » dans les logs : ressaisir les secrets sans espace ni retour à la ligne.
+
+## Mises à jour automatiques
+
+Le jeu interroge les Releases GitHub du dépôt indiqué dans le réglage de projet `dash/update/github_repo` (dépôt public requis).
+
+- Au premier affichage du menu principal (si l'option est active), un bouton **« Mise à jour X disponible »** apparaît quand une version plus récente existe.
+- **Windows** : « Mettre à jour » télécharge le `.zip`, remplace l'exécutable et relance le jeu (le jeu doit être dans un dossier modifiable, pas dans `Program Files`).
+- **Android** : « Télécharger l'APK » ouvre le téléchargement ; le système propose ensuite l'installation par-dessus (même clé de signature).
+- **Options** : activer/désactiver la vérification automatique, inclure ou non les builds de test (`-build.N`), bouton « Rechercher les mises à jour ».
+- Ordre des versions : `0.4.0-build.7` < `0.4.0-build.8` < `0.4.0` (stable) < `0.5.0-build.1`.
