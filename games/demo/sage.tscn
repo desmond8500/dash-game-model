@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/actors/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://games/demo/art/sage_sheet.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="talk"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="solid"]
+size = Vector2(14, 7)
+
+[node name="Sage" type="Area2D"]
+script = ExtResource("1")
+dialogue_id = &"sage"
+display_name = "Sage"
+sheet = ExtResource("2")
+facing = "se"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -20)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("talk")
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Body"]
+shape = SubResource("solid")

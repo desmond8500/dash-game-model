@@ -9,6 +9,7 @@ func _on_interact(_by: Node) -> void:
 	enabled = false
 	hide_hint()
 	Audio.play_sfx(open_sound)
+	GameState.set_flag(&"chests_opened", int(GameState.get_flag(&"chests_opened", 0)) + 1)
 	$Sprite.modulate = Color(0.6, 0.6, 0.6)
 	var label := Label.new()
 	label.text = "+1 %s" % item_name

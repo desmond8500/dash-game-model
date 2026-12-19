@@ -22,6 +22,15 @@ func _ready() -> void:
 	Input.action_release(&"move_down")
 	await get_tree().create_timer(0.6).timeout
 	get_viewport().get_texture().get_image().save_png(out.path_join("03_moved.png"))
+	Dialogues.start(&"sage")
+	await get_tree().create_timer(0.5).timeout
+	var dlg = SceneManager._overlays.back().get_child(0)
+	dlg.advance()
+	await get_tree().create_timer(0.3).timeout
+	dlg.advance()
+	await get_tree().create_timer(1.5).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("05_dialogue.png"))
+	SceneManager.pop_overlay()
 	SceneManager.push_overlay(Pages.PAUSE)
 	await get_tree().create_timer(0.3).timeout
 	get_viewport().get_texture().get_image().save_png(out.path_join("04_pause.png"))

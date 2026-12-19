@@ -1,0 +1,60 @@
+{
+  "entry": [
+    { "if": "sage_reward", "node": "done" },
+    { "if": "met_sage and chests_opened >= 3", "node": "reward" },
+    { "if": "met_sage", "node": "again" },
+    { "node": "intro" }
+  ],
+  "nodes": {
+    "intro": {
+      "speaker": "Sage",
+      "text": "Ah, un voyageur ! Bienvenue dans ce petit monde [b]isométrique[/b].",
+      "set": { "met_sage": true },
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "Sage",
+      "text": "Que veux-tu savoir ?",
+      "choices": [
+        { "text": "Qui êtes-vous ?", "next": "who" },
+        { "text": "Comment je me déplace ?", "next": "controls" },
+        { "text": "Y a-t-il une quête ?", "next": "quest" },
+        { "text": "Au revoir.", "next": "bye" }
+      ]
+    },
+    "who": {
+      "speaker": "Sage",
+      "text": "Je suis le gardien de ce modèle. Chaque RPG construit ici commencera par me rencontrer… ou quelqu'un comme moi.",
+      "next": "menu"
+    },
+    "controls": {
+      "speaker": "Sage",
+      "text": "Clavier, manette ou écran tactile : tout fonctionne. Approche-toi d'un objet et appuie sur [color=#ffcc4d]E[/color], [color=#ffcc4d]A[/color] ou le bouton à l'écran.",
+      "next": "menu"
+    },
+    "quest": {
+      "speaker": "Sage",
+      "text": "Trois coffres sont cachés sur cette île. Ouvre-les tous, puis reviens me voir.",
+      "set": { "quest_chests": true },
+      "next": "menu"
+    },
+    "again": {
+      "speaker": "Sage",
+      "text": "Te revoilà ! Tu as ouvert {chests_opened} coffre(s) pour l'instant.",
+      "next": "menu"
+    },
+    "reward": {
+      "speaker": "Sage",
+      "text": "Les trois coffres ! Bravo, voyageur. Le template n'a plus de secrets pour toi.",
+      "set": { "sage_reward": true }
+    },
+    "done": {
+      "speaker": "Sage",
+      "text": "Va, et construis de grandes aventures."
+    },
+    "bye": {
+      "speaker": "Sage",
+      "text": "À bientôt."
+    }
+  }
+}

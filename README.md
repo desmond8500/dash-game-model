@@ -15,15 +15,18 @@ core/                 Socle commun à tous les jeux
     input_manager.gd  Entrées unifiées clavier / manette / tactile
     settings.gd       Options sauvegardées (user://settings.cfg)
     audio.gd          Musique (fondu enchaîné), effets, sons d'interface automatiques
+    game_state.gd     Drapeaux de la partie (quêtes, dialogues) et conditions
+    dialogues.gd      Chargement et lancement des dialogues JSON
   audio/              Sons d'interface communs
   pages/              Pages communes : démarrage (logo), menu principal, options, pause
   ui/                 Thème, classe de base Page, joystick virtuel, commandes tactiles
-  actors/             Joueur isométrique, objets interactifs (Interactable), coffre
+  actors/             Joueur, PNJ (Npc), objets interactifs (Interactable), coffre, CharacterSheet
 games/
   demo/               Jeu de démonstration (un dossier par jeu dérivé)
     setup.gd          Configuration du jeu : pages et sons enregistrés au démarrage
     art/              Tuiles, planche du héros (8 directions), objets
     audio/            Musiques et bruitages du jeu
+    dialogues/        Dialogues du jeu (un fichier JSON par PNJ ou scène)
     demo_map.tscn     Carte isométrique (générée puis éditable dans Godot)
 design/               Maquettes, icônes, logos, charte graphique, suivi des pages et assets (voir design/README.md)
 tests/                Test de fumée headless
@@ -54,6 +57,32 @@ Copier `games/demo/` vers `games/<nom_du_jeu>/`, adapter son `setup.gd` (pages, 
 ## Animations du personnage
 
 La planche du héros (`games/demo/art/hero_sheet.png`) contient **8 lignes**, une par direction dans l'ordre `s, se, e, ne, n, nw, w, sw`, et des colonnes d'images de 32x48 : d'abord le repos (2 images) puis la marche (4 images). Pour un autre personnage, il suffit de fournir une planche au même format et de régler `sheet`, `frame_size`, `idle_frames` et `walk_frames` dans l'inspecteur du `Player`. Le signal `stepped` sert à jouer le bruit de pas.
+
+## Dialogues
+
+Un dialogue est un fichier JSON dans `games/<jeu>/dialogues/<id>.json` (exemple complet : `sage.json`) :
+
+```json
+{
+  "entry": [ { "if": "met_sage", "node": "again" }, { "node": "intro" } ],
+  "nodes": {
+    "intro": { "speaker": "Sage", "text": "Bonjour !", "set": { "met_sage": true }, "next": "menu" },
+    "menu":  { "speaker": "Sage", "text": "Que veux-tu ?", "choices": [
+                 { "text": "Une quête ?", "next": "quest", "if": "!quest_done" },
+                 { "text": "Au revoir.", "next": "bye" } ] }
+  }
+}
+```
+
+- `entry` : premier nœud dont la condition `if` est vraie (sinon `start`).
+- `set` : drapeaux posés dans `GameState` (sur un nœud ou un choix).
+- `if` : conditions du type `flag`, `!flag`, `flag >= 3`, combinables avec `and`.
+- `{flag}` dans un texte est remplacé par la valeur du drapeau ; le BBCode (`[b]`, `[color=#ffcc4d]`) est accepté.
+- Pas de `next` ni de choix : le dialogue se ferme.
+
+Pour un PNJ : instancier une scène avec `core/actors/npc.gd` (voir `games/demo/sage.tscn`) et renseigner `dialogue_id`. Depuis le code : `await Dialogues.start(&"id")`.
+
+Commandes : E / Espace / A ou toucher l'écran pour avancer (un premier appui affiche tout le texte), choix au clavier, à la manette ou au doigt.
 
 ## Son
 

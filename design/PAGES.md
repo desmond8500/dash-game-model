@@ -11,6 +11,6 @@ Le test de fumée échoue si une page enregistrée manque dans ce tableau.
 | `pause` | Pause | Overlay | - | 🔧 Intégrée | Reprendre, options, menu |
 | `splash` | Écran de démarrage (logo) | Page | - | 🔧 Intégrée | Logo provisoire, passable par n'importe quelle touche |
 | `inventory` | Inventaire | Overlay | - | 📝 À faire | Spécifique RPG |
-| `dialogue` | Boîte de dialogue | Overlay | - | 📝 À faire | PNJ, panneaux |
+| `dialogue` | Boîte de dialogue | Overlay | - | 🔧 Intégrée | Texte progressif, choix, conditions (JSON) |
 | `save_load` | Sauvegarder / charger | Page | - | 📝 À faire | |
 | `credits` | Crédits | Page | - | 📝 À faire | |

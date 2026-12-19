@@ -9,3 +9,4 @@ static func apply() -> void:
 	Audio.register(&"music_game", "res://games/demo/audio/music_game.ogg")
 	Audio.register(&"step", "res://games/demo/audio/step.wav")
 	Audio.register(&"chest_open", "res://games/demo/audio/chest_open.wav")
+	Dialogues.directory = "res://games/demo/dialogues/"

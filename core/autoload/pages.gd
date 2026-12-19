@@ -8,6 +8,7 @@ const MAIN_MENU := &"main_menu"
 const OPTIONS := &"options"
 const GAME := &"game"
 const PAUSE := &"pause"
+const DIALOGUE := &"dialogue"
 
 var _registry: Dictionary = {
 	SPLASH: "res://core/pages/splash.tscn",
@@ -15,6 +16,7 @@ var _registry: Dictionary = {
 	OPTIONS: "res://core/pages/options.tscn",
 	GAME: "res://games/demo/demo_game.tscn",
 	PAUSE: "res://core/pages/pause.tscn",
+	DIALOGUE: "res://core/pages/dialogue.tscn",
 }
 
 

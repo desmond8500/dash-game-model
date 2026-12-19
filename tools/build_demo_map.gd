@@ -8,16 +8,17 @@ const ATLAS := "res://games/demo/art/tiles.png"
 const TILESET_OUT := "res://games/demo/demo_tileset.tres"
 const MAP_OUT := "res://games/demo/demo_map.tscn"
 const CHEST := "res://games/demo/chest.tscn"
+const SAGE := "res://games/demo/sage.tscn"
 
 const GRASS := Vector2i(0, 0)
 const PATH := Vector2i(1, 0)
 const WATER := Vector2i(2, 0)
 const WALL := Vector2i(3, 0)
 
-## Légende : . herbe, = chemin, ~ eau, # mur, C coffre (sur herbe), P départ joueur.
+## Légende : . herbe, = chemin, ~ eau, # mur, C coffre (sur herbe), N PNJ sage, P départ joueur.
 const LAYOUT := [
 	"##################",
-	"#....~~~.........#",
+	"#...N~~~.........#",
 	"#.P..~~~...#.....#",
 	"#.====~=====#..C.#",
 	"#...#.~~~..=.....#",
@@ -119,6 +120,11 @@ func _build_map(ts: TileSet) -> Node2D:
 				chest.position = ground.map_to_local(cell)
 				world.add_child(chest)
 				_own(chest, root)
+			elif ch == "N":
+				var npc: Node2D = load(SAGE).instantiate()
+				npc.position = ground.map_to_local(cell)
+				world.add_child(npc)
+				_own(npc, root)
 			elif ch == "P":
 				var start := Marker2D.new()
 				start.name = "PlayerStart"

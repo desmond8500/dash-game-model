@@ -57,3 +57,40 @@ func _run() -> void:
 	_check(Player.direction_name(Vector2(1, 1)) == "se", "direction sud-est")
 	chest.interact(game.player)
 	_check(not chest.enabled, "coffre ouvert")
+	_check(GameState.get_flag(&"chests_opened") == 1, "compteur de coffres")
+	await _test_dialogues()
+
+
+func _test_dialogues() -> void:
+	# Conditions
+	GameState.set_flag(&"a", true)
+	GameState.set_flag(&"n", 3)
+	_check(GameState.check("a and n >= 3"), "condition and/>=")
+	_check(not GameState.check("!a"), "condition négation")
+	_check(GameState.check("n == 3 and !absent"), "condition == / absent")
+	# Dialogue du sage : première rencontre
+	var data := Dialogues.load_dialogue(&"sage")
+	_check(not data.is_empty(), "dialogue sage chargé")
+	_check(Dialogues.entry_node(data) == "intro", "entrée intro")
+	Dialogues.start(&"sage")
+	await get_tree().process_frame
+	_check(Dialogues.active and get_tree().paused, "dialogue ouvert, jeu en pause")
+	var page = SceneManager._overlays.back().get_child(0)
+	page._ready_at = 0
+	page.advance()  # termine le texte
+	page.advance()  # -> menu
+	page._ready_at = 0
+	page.advance()  # termine le texte du menu, affiche les choix
+	await get_tree().process_frame
+	_check(page._choices.get_child_count() == 4, "4 choix affichés")
+	page._choices.get_child(3).pressed.emit()  # Au revoir
+	page._ready_at = 0
+	page.advance()
+	page.advance()
+	await get_tree().process_frame
+	_check(not Dialogues.active and not get_tree().paused, "dialogue fermé")
+	_check(GameState.get_flag(&"met_sage"), "drapeau met_sage posé")
+	_check(Dialogues.entry_node(data) == "again", "entrée again après rencontre")
+	_check(Dialogues.format_text("x{chests_opened}y") == "x1y", "substitution {flag}")
+	GameState.set_flag(&"chests_opened", 3)
+	_check(Dialogues.entry_node(data) == "reward", "récompense après 3 coffres")

@@ -10,6 +10,7 @@ var _sounds: Dictionary = {
 	&"ui_move": "res://core/audio/ui_move.wav",
 	&"ui_confirm": "res://core/audio/ui_confirm.wav",
 	&"ui_back": "res://core/audio/ui_back.wav",
+	&"dialogue_blip": "res://core/audio/dialogue_blip.wav",
 }
 var _cache: Dictionary = {}
 var _sfx: Array[AudioStreamPlayer] = []
