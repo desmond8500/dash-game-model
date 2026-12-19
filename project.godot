@@ -1,0 +1,37 @@
+; Engine configuration file.
+; Modèle de jeu isométrique (template RPG) - Godot 4.6
+
+config_version=5
+
+[application]
+
+config/name="Dash Game Model"
+config/description="Template de RPG isométrique Windows / mobile (tactile, clavier, manette)."
+config/version="0.1.0"
+run/main_scene="res://core/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[autoload]
+
+Pages="*res://core/autoload/pages.gd"
+InputManager="*res://core/autoload/input_manager.gd"
+Settings="*res://core/autoload/settings.gd"
+SceneManager="*res://core/autoload/scene_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
