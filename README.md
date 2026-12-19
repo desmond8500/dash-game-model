@@ -64,3 +64,16 @@ godot --headless res://tests/smoke_test.tscn
 # Captures d'écran (nécessite un affichage, ou xvfb-run sous Linux)
 godot res://tools/screenshot.tscn -- /chemin/sortie
 ```
+
+## Builds versionnés
+
+Le workflow `.github/workflows/build.yml` tourne à chaque push sur `main` :
+
+1. lit la version dans `VERSION` (ex. `0.1.0`) et ajoute le numéro de build : `0.1.0-build.12` ;
+2. lance le test de fumée ;
+3. exporte Windows (`.zip` contenant le `.exe`) et Android (`.apk`, arm64 + armv7) ;
+4. publie une pré-release GitHub `v0.1.0-build.12` avec les fichiers.
+
+Pour une version stable : mettre à jour `VERSION`, pousser, puis créer et pousser le tag `v<VERSION>`.
+
+**Signature Android** : sans secret, l'APK est signé avec une clé temporaire (une nouvelle installation doit désinstaller l'ancienne). Pour une clé stable, ajouter dans *Settings > Secrets and variables > Actions* : `ANDROID_KEYSTORE_BASE64` (keystore encodé en base64), `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`.

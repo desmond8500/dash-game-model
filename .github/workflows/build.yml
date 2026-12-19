@@ -1,0 +1,139 @@
+name: Builds versionnés
+
+# Chaque push sur main produit un build numéroté (pré-release vX.Y.Z-build.N).
+# Pousser un tag vX.Y.Z (= contenu de VERSION) publie une release stable.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.6.2"
+  GODOT_URL: https://github.com/godotengine/godot/releases/download/4.6.2-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Calcul de la version
+        id: v
+        run: |
+          BASE=$(tr -d ' \n' < VERSION)
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            FULL="${GITHUB_REF_NAME#v}"; PRE=false
+          else
+            FULL="${BASE}-build.${GITHUB_RUN_NUMBER}"; PRE=true
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "full=$FULL" >> "$GITHUB_OUTPUT"
+          echo "pre=$PRE" >> "$GITHUB_OUTPUT"
+          echo "Version : $FULL"
+
+      - name: Cache Godot
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Installation de Godot et des modèles d'export
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          curl -sSL -o /tmp/godot.zip "$GODOT_URL/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o /tmp/tpl.tpz "$GODOT_URL/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/tpl.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configuration Android et numéro de version
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          FULL="${{ steps.v.outputs.full }}"; BASE="${{ steps.v.outputs.base }}"
+          sed -i "s|^config/version=.*|config/version=\"$FULL\"|" project.godot
+          sed -i "s|^version/code=.*|version/code=${GITHUB_RUN_NUMBER}|; s|^version/name=.*|version/name=\"$FULL\"|" export_presets.cfg
+          sed -i "s|^application/file_version=.*|application/file_version=\"$BASE.${GITHUB_RUN_NUMBER}\"|; s|^application/product_version=.*|application/product_version=\"$BASE.${GITHUB_RUN_NUMBER}\"|" export_presets.cfg
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.6.tres <<EOT
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOT
+          sed -i 's/^ *//' ~/.config/godot/editor_settings-4.6.tres
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/release.keystore
+            ALIAS="$KEYSTORE_ALIAS"; PASS="$KEYSTORE_PASS"
+          else
+            echo "::warning::Pas de secret ANDROID_KEYSTORE_BASE64 : APK signé avec une clé temporaire (pas de mise à jour possible par-dessus une installation précédente)."
+            keytool -genkeypair -v -keystore ~/release.keystore -alias dashgame -storepass android -keypass android \
+              -dname "CN=Dash Game Model,O=Dev,C=FR" -keyalg RSA -keysize 2048 -validity 10000 >/dev/null
+            ALIAS=dashgame; PASS=android
+          fi
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$ALIAS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$PASS"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=$ALIAS"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=$PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Import et test de fumée
+        run: |
+          ~/godot/godot --headless --import || true
+          ~/godot/godot --headless res://tests/smoke_test.tscn
+
+      - name: Export Windows
+        run: |
+          mkdir -p build/windows
+          ~/godot/godot --headless --export-release "Windows Desktop" build/windows/DashGameModel.exe
+          cd build/windows && zip -q -r "../DashGameModel-${{ steps.v.outputs.full }}-windows.zip" .
+
+      - name: Export Android
+        run: |
+          mkdir -p build/android
+          ~/godot/godot --headless --export-release "Android" "build/DashGameModel-${{ steps.v.outputs.full }}-android.apk"
+          test -s "build/DashGameModel-${{ steps.v.outputs.full }}-android.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DashGameModel-${{ steps.v.outputs.full }}
+          path: |
+            build/*.zip
+            build/*.apk
+
+      - name: Publication de la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.v.outputs.full }}"
+          FLAGS=""
+          [ "${{ steps.v.outputs.pre }}" = "true" ] && FLAGS="--prerelease --target $GITHUB_SHA"
+          gh release create "$TAG" build/*.zip build/*.apk $FLAGS \
+            --title "Dash Game Model $TAG" \
+            --notes "Build automatique du commit ${GITHUB_SHA::7}. Windows : dézipper et lancer DashGameModel.exe. Android : installer l'APK."
