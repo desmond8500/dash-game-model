@@ -6,6 +6,7 @@ extends CanvasLayer
 func _ready() -> void:
 	%ActionBtn.pressed.connect(func(): _tap(&"interact"))
 	%PauseBtn.pressed.connect(func(): _tap(&"pause"))
+	%BagBtn.pressed.connect(func(): _tap(&"inventory"))
 	InputManager.device_changed.connect(func(_d): _refresh())
 	_refresh()
 

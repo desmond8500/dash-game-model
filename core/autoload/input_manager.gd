@@ -57,6 +57,7 @@ func _register_default_actions() -> void:
 	_add(&"move_right", [_key(KEY_D), _key(KEY_RIGHT), _joy_btn(JOY_BUTTON_DPAD_RIGHT), _joy_axis(JOY_AXIS_LEFT_X, 1.0)])
 	_add(&"interact", [_key(KEY_E), _key(KEY_SPACE), _key(KEY_ENTER), _joy_btn(JOY_BUTTON_A)])
 	_add(&"cancel", [_key(KEY_BACKSPACE), _joy_btn(JOY_BUTTON_B)])
+	_add(&"inventory", [_key(KEY_I), _key(KEY_TAB), _joy_btn(JOY_BUTTON_Y)])
 	_add(&"pause", [_key(KEY_ESCAPE), _key(KEY_P), _joy_btn(JOY_BUTTON_START)])
 
 

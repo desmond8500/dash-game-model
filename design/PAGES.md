@@ -10,7 +10,7 @@ Le test de fumée échoue si une page enregistrée manque dans ce tableau.
 | `game` | Jeu (carte isométrique) | Page | - | 🔧 Intégrée | Carte de démo, HUD de debug |
 | `pause` | Pause | Overlay | - | 🔧 Intégrée | Reprendre, options, menu |
 | `splash` | Écran de démarrage (logo) | Page | - | 🔧 Intégrée | Logo provisoire, passable par n'importe quelle touche |
-| `inventory` | Inventaire | Overlay | - | 📝 À faire | Spécifique RPG |
+| `inventory` | Sac (inventaire) | Overlay | - | 🔧 Intégrée | Grille d'objets + description ; I / Tab / Y / bouton Sac |
 | `dialogue` | Boîte de dialogue | Overlay | - | 🔧 Intégrée | Texte progressif, choix, conditions (JSON) |
-| `save_load` | Sauvegarder / charger | Page | - | 📝 À faire | |
+| `save_load` | Sauvegarder / charger | Overlay | - | 🔧 Intégrée | 3 emplacements ; Continuer dans le menu |
 | `credits` | Crédits | Page | - | 📝 À faire | |

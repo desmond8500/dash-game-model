@@ -9,6 +9,8 @@ const OPTIONS := &"options"
 const GAME := &"game"
 const PAUSE := &"pause"
 const DIALOGUE := &"dialogue"
+const INVENTORY := &"inventory"
+const SAVE_LOAD := &"save_load"
 
 var _registry: Dictionary = {
 	SPLASH: "res://core/pages/splash.tscn",
@@ -17,6 +19,8 @@ var _registry: Dictionary = {
 	GAME: "res://games/demo/demo_game.tscn",
 	PAUSE: "res://core/pages/pause.tscn",
 	DIALOGUE: "res://core/pages/dialogue.tscn",
+	INVENTORY: "res://core/pages/inventory.tscn",
+	SAVE_LOAD: "res://core/pages/save_load.tscn",
 }
 
 

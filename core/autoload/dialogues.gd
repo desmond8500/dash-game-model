@@ -9,6 +9,7 @@ extends Node
 ##     "intro": {
 ##       "speaker": "Sage", "text": "Bonjour ! {flag} est remplacé par sa valeur.",
 ##       "set": {"met_sage": true},          (optionnel)
+##       "give": {"potion": 1}, "take": {...} (optionnel, objets)
 ##       "next": "suite",                    (optionnel, sinon fin)
 ##       "choices": [ {"text": "Qui êtes-vous ?", "next": "qui", "if": "..."} ]
 ##     }
@@ -59,11 +60,18 @@ func format_text(text: String) -> String:
 	return text
 
 
-## Applique les effets "set" d'un nœud ou d'un choix.
+## Applique les effets d'un nœud ou d'un choix :
+## "set" (drapeaux), "give" et "take" (objets : {"id": quantité}).
 func apply_effects(item: Dictionary) -> void:
 	var effects: Dictionary = item.get("set", {})
 	for k in effects:
 		GameState.set_flag(StringName(k), effects[k])
+	var give: Dictionary = item.get("give", {})
+	for k in give:
+		GameState.add_item(StringName(k), int(give[k]))
+	var take: Dictionary = item.get("take", {})
+	for k in take:
+		GameState.remove_item(StringName(k), int(take[k]))
 
 
 ## Ouvre le dialogue et attend sa fin.

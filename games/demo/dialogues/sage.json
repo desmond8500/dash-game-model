@@ -1,5 +1,6 @@
 {
   "entry": [
+    { "if": "has:gem and !sage_gem", "node": "gem" },
     { "if": "sage_reward", "node": "done" },
     { "if": "met_sage and chests_opened >= 3", "node": "reward" },
     { "if": "met_sage", "node": "again" },
@@ -34,7 +35,7 @@
     },
     "quest": {
       "speaker": "Sage",
-      "text": "Trois coffres sont cachés sur cette île. Ouvre-les tous, puis reviens me voir.",
+      "text": "Trois coffres sont cachés sur cette île. Ouvre-les tous, puis reviens me voir. On dit aussi qu'une grotte se cache au sud-est…",
       "set": { "quest_chests": true },
       "next": "menu"
     },
@@ -47,6 +48,13 @@
       "speaker": "Sage",
       "text": "Les trois coffres ! Bravo, voyageur. Le template n'a plus de secrets pour toi.",
       "set": { "sage_reward": true }
+    },
+    "gem": {
+      "speaker": "Sage",
+      "text": "Cette lueur bleue… tu as trouvé la gemme de la grotte ! Garde-la, et prends ces pièces pour ta peine.",
+      "set": { "sage_gem": true },
+      "give": { "coin": 10 },
+      "next": "menu"
     },
     "done": {
       "speaker": "Sage",

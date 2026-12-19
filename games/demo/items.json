@@ -1,0 +1,6 @@
+{
+  "potion": { "name": "Potion", "description": "Une fiole rouge qui sent la fraise. Rend un peu d'énergie.", "icon": "res://games/demo/art/items/potion.png", "stack": 99 },
+  "coin":   { "name": "Pièce d'or", "description": "La monnaie de l'île.", "icon": "res://games/demo/art/items/coin.png", "stack": 999 },
+  "key":    { "name": "Vieille clé", "description": "Elle ouvre sûrement quelque chose dans la grotte.", "icon": "res://games/demo/art/items/key.png", "stack": 1 },
+  "gem":    { "name": "Gemme bleue", "description": "Un éclat de cristal trouvé au fond de la grotte.", "icon": "res://games/demo/art/items/gem.png", "stack": 9 }
+}

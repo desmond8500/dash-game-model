@@ -33,7 +33,7 @@ func goto(id: StringName, params: Dictionary = {}, remember := true) -> void:
 	if _busy:
 		return
 	_busy = true
-	await _tween_fade(1.0)
+	await fade(1.0)
 	clear_overlays()
 	if current_page:
 		if remember and current_id != &"":
@@ -44,7 +44,7 @@ func goto(id: StringName, params: Dictionary = {}, remember := true) -> void:
 	get_tree().root.add_child(current_page)
 	get_tree().paused = false
 	page_changed.emit(id)
-	await _tween_fade(0.0)
+	await fade(0.0)
 	_busy = false
 
 
@@ -96,7 +96,8 @@ func _instantiate(id: StringName, params: Dictionary) -> Node:
 	return node
 
 
-func _tween_fade(target: float) -> void:
+## Fondu au noir (1.0) ou retour à l'image (0.0).
+func fade(target: float) -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP if target > 0.0 else Control.MOUSE_FILTER_IGNORE
 	var t := create_tween()
 	t.tween_property(_fade, "modulate:a", target, FADE_TIME)

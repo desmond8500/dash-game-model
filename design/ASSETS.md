@@ -5,6 +5,8 @@
 | Icône d'application | `icon.png` | `design/icones/app_icon_512.png` | 🎨 Provisoire | À remplacer par l'icône définitive |
 | Logo | - | `design/logos/logo.svg` | 🎨 Provisoire | |
 | Tuiles sol (herbe, chemin, eau) | `games/demo/art/tiles.png` | - | 🎨 Provisoire | Losanges 64x32 |
+| Sol de grotte, entrée de grotte | `games/demo/art/tiles.png` | - | 🎨 Provisoire | Colonnes 4 et 5 de l'atlas |
+| Icônes d'objets (potion, pièce, clé, gemme) | `games/demo/art/items/` | - | 🎨 Provisoire | 32x32 |
 | Tuile mur | `games/demo/art/tiles.png` | - | 🎨 Provisoire | Bloc 64x64, base 64x32 |
 | Héros | `games/demo/art/hero_sheet.png` | - | 🎨 Provisoire | 32x48, 8 directions, repos 2 images + marche 4 images |
 | PNJ Sage | `games/demo/art/sage_sheet.png` | - | 🎨 Provisoire | Même format que le héros |

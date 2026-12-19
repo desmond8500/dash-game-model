@@ -46,7 +46,8 @@ func _run() -> void:
 	await SceneManager.goto(Pages.GAME)
 	var game := SceneManager.current_page
 	_check(game.player != null, "joueur instancié")
-	var chest: Interactable = game.get_node("DemoMap/World/Chest1")
+	_check(game.map_id == &"island", "carte de départ = île")
+	var chest: Interactable = game.map.get_node("World/Chest1")
 	game.player.global_position = chest.global_position + Vector2(0, 16)
 	for i in 5:
 		await get_tree().physics_frame
@@ -58,7 +59,43 @@ func _run() -> void:
 	chest.interact(game.player)
 	_check(not chest.enabled, "coffre ouvert")
 	_check(GameState.get_flag(&"chests_opened") == 1, "compteur de coffres")
+	_check(GameState.item_count(&"potion") == 1, "potion dans le sac")
+	SceneManager.push_overlay(Pages.INVENTORY)
+	await get_tree().process_frame
+	_check(SceneManager._overlays.back().get_child(0).get_node("%Grid").get_child_count() == 1, "sac affiche 1 objet")
+	SceneManager.pop_overlay()
 	await _test_dialogues()
+	await _test_maps_and_saves()
+
+
+func _test_maps_and_saves() -> void:
+	await SceneManager.goto(Pages.GAME)
+	var game: GameWorld = SceneManager.current_page
+	# Passage vers la grotte en marchant sur le warp
+	var warp: Node2D = game.map.get_node("Warp1")
+	game.player.global_position = warp.global_position
+	await get_tree().create_timer(1.2).timeout
+	_check(game.map_id == &"cave", "warp île -> grotte")
+	var spawn: Node2D = game.map.get_node("Spawns/from_island")
+	_check(game.player.position.distance_to(spawn.position) < 4.0, "joueur au point d'arrivée")
+	var chest: Interactable = game.map.get_node("World/Chest1")
+	chest.interact(game.player)
+	_check(GameState.item_count(&"gem") == 1, "gemme obtenue")
+	# Sauvegarde puis rechargement
+	game.player.position += Vector2(10, 5)
+	var saved_pos := game.player.position
+	_check(Saves.save(3), "sauvegarde emplacement 3")
+	_check(Saves.describe(3).begins_with("Grotte"), "résumé de sauvegarde")
+	GameState.reset()
+	_check(Saves.load_slot(3), "chargement emplacement 3")
+	await get_tree().create_timer(0.8).timeout
+	game = SceneManager.current_page
+	_check(game.map_id == &"cave", "carte restaurée")
+	_check(game.player.position.distance_to(saved_pos) < 1.0, "position restaurée")
+	_check(GameState.item_count(&"gem") == 1, "inventaire restauré")
+	_check(not game.map.get_node("World/Chest1").enabled, "coffre resté ouvert")
+	Saves.delete(3)
+	_check(not Saves.exists(3), "sauvegarde supprimée")
 
 
 func _test_dialogues() -> void:

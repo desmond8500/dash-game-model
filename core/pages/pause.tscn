@@ -58,6 +58,12 @@ custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 text = "Reprendre"
 
+[node name="Save" type="Button" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Sauvegarder"
+
 [node name="Options" type="Button" parent="Center/Panel/Margin/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)

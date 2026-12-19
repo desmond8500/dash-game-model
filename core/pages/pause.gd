@@ -4,6 +4,7 @@ extends Page
 func _ready() -> void:
 	super()
 	%Resume.pressed.connect(on_cancel)
+	%Save.pressed.connect(func(): SceneManager.push_overlay(Pages.SAVE_LOAD, {"mode": "save"}))
 	%Options.pressed.connect(func(): SceneManager.push_overlay(Pages.OPTIONS))
 	%Menu.pressed.connect(func(): SceneManager.goto(Pages.MAIN_MENU, {}, false))
 
