@@ -144,4 +144,4 @@ Le workflow `.github/workflows/build.yml` tourne à chaque push sur `main` :
 
 Pour une version stable : mettre à jour `VERSION`, pousser, puis créer et pousser le tag `v<VERSION>`.
 
-**Signature Android** : les secrets sont configurés sur ce dépôt (clé stable). Sans secret, l'APK est signé avec une clé temporaire (une nouvelle installation doit désinstaller l'ancienne). Pour une clé stable, ajouter dans *Settings > Secrets and variables > Actions* : `ANDROID_KEYSTORE_BASE64` (keystore encodé en base64), `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`.
+**Signature Android** : les secrets sont configurés sur ce dépôt (clé stable). Sans secret, l'APK est signé avec une clé temporaire (une nouvelle installation doit désinstaller l'ancienne). Pour une clé stable, ajouter dans *Settings > Secrets and variables > Actions* : `ANDROID_KEYSTORE_BASE64` (keystore encodé en base64), `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`. Si l'un d'eux est faux, le build publie quand même la version Windows et affiche « Clé Android invalide » dans les logs : ressaisir les secrets sans espace ni retour à la ligne.
