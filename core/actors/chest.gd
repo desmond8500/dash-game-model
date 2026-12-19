@@ -2,11 +2,13 @@ extends Interactable
 ## Coffre de démonstration : s'ouvre une seule fois.
 
 @export var item_name: String = "Potion"
+@export var open_sound: StringName = &"chest_open"
 
 
 func _on_interact(_by: Node) -> void:
 	enabled = false
 	hide_hint()
+	Audio.play_sfx(open_sound)
 	$Sprite.modulate = Color(0.6, 0.6, 0.6)
 	var label := Label.new()
 	label.text = "+1 %s" % item_name

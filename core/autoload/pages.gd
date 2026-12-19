@@ -3,12 +3,14 @@ extends Node
 ## C'est la source de vérité pour le suivi des pages (voir design/PAGES.md).
 ## Un jeu dérivé ajoute ou remplace des pages avec Pages.register().
 
+const SPLASH := &"splash"
 const MAIN_MENU := &"main_menu"
 const OPTIONS := &"options"
 const GAME := &"game"
 const PAUSE := &"pause"
 
 var _registry: Dictionary = {
+	SPLASH: "res://core/pages/splash.tscn",
 	MAIN_MENU: "res://core/pages/main_menu.tscn",
 	OPTIONS: "res://core/pages/options.tscn",
 	GAME: "res://games/demo/demo_game.tscn",

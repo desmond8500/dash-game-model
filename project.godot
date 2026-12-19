@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Dash Game Model"
 config/description="Template de RPG isométrique Windows / mobile (tactile, clavier, manette)."
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://core/main.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.6", "GL Compatibility")
@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 Pages="*res://core/autoload/pages.gd"
 InputManager="*res://core/autoload/input_manager.gd"
 Settings="*res://core/autoload/settings.gd"
+Audio="*res://core/autoload/audio.gd"
 SceneManager="*res://core/autoload/scene_manager.gd"
 
 [display]

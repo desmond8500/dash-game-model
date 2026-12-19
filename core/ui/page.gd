@@ -21,6 +21,7 @@ func setup(_params: Dictionary) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"cancel"):
 		get_viewport().set_input_as_handled()
+		Audio.play_sfx(&"ui_back")
 		on_cancel()
 
 
@@ -31,6 +32,7 @@ func on_cancel() -> void:
 
 func _grab_initial_focus() -> void:
 	if first_focus and InputManager.current_device != InputManager.Device.TOUCH:
+		Audio.quiet_ui()
 		first_focus.grab_focus()
 
 

@@ -14,12 +14,16 @@ core/                 Socle commun à tous les jeux
     scene_manager.gd  Navigation, fondus, overlays (pause, options), historique
     input_manager.gd  Entrées unifiées clavier / manette / tactile
     settings.gd       Options sauvegardées (user://settings.cfg)
-  pages/              Pages communes : menu principal, options, pause
+    audio.gd          Musique (fondu enchaîné), effets, sons d'interface automatiques
+  audio/              Sons d'interface communs
+  pages/              Pages communes : démarrage (logo), menu principal, options, pause
   ui/                 Thème, classe de base Page, joystick virtuel, commandes tactiles
   actors/             Joueur isométrique, objets interactifs (Interactable), coffre
 games/
   demo/               Jeu de démonstration (un dossier par jeu dérivé)
-    art/              Tuiles et sprites provisoires
+    setup.gd          Configuration du jeu : pages et sons enregistrés au démarrage
+    art/              Tuiles, planche du héros (8 directions), objets
+    audio/            Musiques et bruitages du jeu
     demo_map.tscn     Carte isométrique (générée puis éditable dans Godot)
 design/               Maquettes, icônes, logos, charte graphique, suivi des pages et assets (voir design/README.md)
 tests/                Test de fumée headless
@@ -45,7 +49,17 @@ Le périphérique actif est détecté automatiquement (`InputManager.device_chan
 
 ## Créer un nouveau RPG
 
-Copier `games/demo/` vers `games/<nom_du_jeu>/`, puis faire pointer `Pages.GAME` vers sa scène (via `Pages.register(Pages.GAME, ...)`).
+Copier `games/demo/` vers `games/<nom_du_jeu>/`, adapter son `setup.gd` (pages, sons), puis faire pointer `GAME_SETUP` dans `core/main.gd` vers ce fichier.
+
+## Animations du personnage
+
+La planche du héros (`games/demo/art/hero_sheet.png`) contient **8 lignes**, une par direction dans l'ordre `s, se, e, ne, n, nw, w, sw`, et des colonnes d'images de 32x48 : d'abord le repos (2 images) puis la marche (4 images). Pour un autre personnage, il suffit de fournir une planche au même format et de régler `sheet`, `frame_size`, `idle_frames` et `walk_frames` dans l'inspecteur du `Player`. Le signal `stepped` sert à jouer le bruit de pas.
+
+## Son
+
+- Bus audio : `Music` et `SFX` (réglables dans Options).
+- `Audio.register(&"cle", "res://...")` puis `Audio.play_sfx(&"cle")` ou `Audio.play_music(&"cle")`.
+- Tous les boutons jouent automatiquement un son au focus (clavier/manette) et au clic. Pour l'éviter sur un bouton : `set_meta(&"no_ui_sound", true)`.
 
 ## Carte isométrique
 

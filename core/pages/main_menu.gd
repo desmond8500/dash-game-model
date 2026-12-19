@@ -6,6 +6,7 @@ extends Page
 
 func _ready() -> void:
 	super()
+	Audio.play_music(&"music_menu")
 	_version.text = "v%s" % ProjectSettings.get_setting("application/config/version")
 	_quit.visible = not OS.has_feature("mobile") and not OS.has_feature("web")
 	%Play.pressed.connect(func(): SceneManager.goto(Pages.GAME))

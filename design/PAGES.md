@@ -9,7 +9,7 @@ Le test de fumée échoue si une page enregistrée manque dans ce tableau.
 | `options` | Options | Overlay | - | 🔧 Intégrée | Musique, effets, plein écran (PC) |
 | `game` | Jeu (carte isométrique) | Page | - | 🔧 Intégrée | Carte de démo, HUD de debug |
 | `pause` | Pause | Overlay | - | 🔧 Intégrée | Reprendre, options, menu |
-| `splash` | Écran de démarrage (logo) | Page | - | 📝 À faire | |
+| `splash` | Écran de démarrage (logo) | Page | - | 🔧 Intégrée | Logo provisoire, passable par n'importe quelle touche |
 | `inventory` | Inventaire | Overlay | - | 📝 À faire | Spécifique RPG |
 | `dialogue` | Boîte de dialogue | Overlay | - | 📝 À faire | PNJ, panneaux |
 | `save_load` | Sauvegarder / charger | Page | - | 📝 À faire | |

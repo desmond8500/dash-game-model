@@ -19,6 +19,8 @@ func _ready() -> void:
 	var start: Node2D = map.get_node_or_null("PlayerStart")
 	player.position = start.position if start else Vector2.ZERO
 	map.get_node("World").add_child(player)
+	player.stepped.connect(func(): Audio.play_sfx(&"step", 0.1))
+	Audio.play_music(&"music_game")
 	_debug.visible = OS.is_debug_build()
 
 

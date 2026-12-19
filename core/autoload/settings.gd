@@ -31,7 +31,15 @@ func save_settings() -> void:
 
 
 func apply() -> void:
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(music_volume, 0.0001)))
+	_set_bus("Music", music_volume)
+	_set_bus("SFX", sfx_volume)
 	if not OS.has_feature("mobile"):
 		var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		DisplayServer.window_set_mode(mode)
+
+
+func _set_bus(bus_name: String, volume: float) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx >= 0:
+		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(volume, 0.0001)))
+		AudioServer.set_bus_mute(idx, volume <= 0.001)

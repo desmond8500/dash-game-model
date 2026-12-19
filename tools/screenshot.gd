@@ -5,7 +5,11 @@ extends Node
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://"
-	await SceneManager.goto(Pages.MAIN_MENU, {}, false)
+	preload("res://games/demo/setup.gd").apply()
+	SceneManager.goto(Pages.SPLASH, {}, false)
+	await get_tree().create_timer(1.2).timeout
+	get_viewport().get_texture().get_image().save_png(out.path_join("00_splash.png"))
+	await get_tree().create_timer(3.0).timeout
 	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png(out.path_join("01_menu.png"))
 	await SceneManager.goto(Pages.GAME)
